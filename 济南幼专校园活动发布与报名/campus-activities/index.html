@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>济南幼儿师范高等专科学校 - 校园活动发布与报名系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部 -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="school-name">济南幼儿师范高等专科学校</h1>
+            <p class="system-title">校园活动发布与报名系统</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="nav-logo">📋 活动中心</div>
+            <div class="nav-links">
+                <a href="#" class="active">活动广场</a>
+                <a href="#">我的报名</a>
+                <a href="#">活动发布</a>
+                <a href="#">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="container">
+        <!-- 活动广场页面 -->
+        <div id="page-home" class="page active">
+            <!-- 学院展示 -->
+            <section class="colleges-section">
+                <h2 class="section-title">各学院活动</h2>
+                <div class="colleges-grid" id="colleges-container">
+                    <!-- 学院卡片由JS动态生成 -->
+                </div>
+            </section>
+
+            <!-- 活动筛选 -->
+            <section class="filters-section">
+                <div class="filter-group">
+                    <span class="filter-label">活动类型</span>
+                    <div class="filter-options" id="type-filters"></div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">活动级别</span>
+                    <div class="filter-options" id="level-filters"></div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">活动状态</span>
+                    <div class="filter-options" id="status-filters"></div>
+                </div>
+            </section>
+
+            <!-- 活动列表 -->
+            <section class="activities-section">
+                <h2 class="section-title">活动列表</h2>
+                <div class="activities-grid" id="activities-container"></div>
+            </section>
+        </div>
+
+        <!-- 我的报名页面 -->
+        <div id="page-my-signup" class="page">
+            <section class="my-signup-section">
+                <h2 class="section-title">我的报名</h2>
+                <!-- 用户信息卡片 -->
+                <div class="user-info-card">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-detail">
+                        <div class="user-name">张同学</div>
+                        <div class="user-meta">学号：2024010001 | 人文教育学院 | 2024级学前教育1班</div>
+                    </div>
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-total">0</div>
+                            <div class="stat-label">已报名</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-attended">0</div>
+                            <div class="stat-label">已参加</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="stat-missed">0</div>
+                            <div class="stat-label">未参加</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab切换 -->
+                <div class="signup-tabs">
+                    <button class="signup-tab active" data-tab="all">全部</button>
+                    <button class="signup-tab" data-tab="completed">已报完</button>
+                    <button class="signup-tab" data-tab="attended">已参加</button>
+                    <button class="signup-tab" data-tab="missed">未参加</button>
+                </div>
+
+                <!-- 报名记录列表 -->
+                <div class="signup-records" id="signup-records-container"></div>
+            </section>
+        </div>
+
+        <!-- 活动发布页面 -->
+        <div id="page-publish" class="page">
+            <section class="publish-section">
+                <h2 class="section-title">发布活动</h2>
+                <div class="publish-form-card">
+                    <form id="publish-form">
+                        <!-- 基本信息 -->
+                        <div class="form-section-title">
+                            <span class="form-section-icon">📝</span> 基本信息
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>活动名称 <span class="required">*</span></label>
+                                <input type="text" name="title" required placeholder="请输入活动名称">
+                            </div>
+                            <div class="form-group">
+                                <label>发布人 <span class="required">*</span></label>
+                                <input type="text" name="publisher" required placeholder="请输入发布人姓名">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>所属学院 <span class="required">*</span></label>
+                                <select name="college" required>
+                                    <option value="">请选择学院</option>
+                                    <option value="人文教育学院">人文教育学院</option>
+                                    <option value="学前教育学院">学前教育学院</option>
+                                    <option value="信息商务学院">信息商务学院</option>
+                                    <option value="数智科技产业学院">数智科技产业学院</option>
+                                    <option value="艺术学院">艺术学院</option>
+                                    <option value="体育学院">体育学院</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>活动类型 <span class="required">*</span></label>
+                                <select name="type" required>
+                                    <option value="">请选择活动类型</option>
+                                    <option value="文体活动">文体活动</option>
+                                    <option value="思想成长">思想成长</option>
+                                    <option value="实践公益">实践公益</option>
+                                    <option value="创新创业">创新创业</option>
+                                    <option value="荣誉获奖">荣誉获奖</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>活动级别 <span class="required">*</span></label>
+                                <select name="level" required>
+                                    <option value="">请选择活动级别</option>
+                                    <option value="班级">班级</option>
+                                    <option value="院级">院级</option>
+                                    <option value="校级">校级</option>
+                                    <option value="省级">省级</option>
+                                    <option value="市级">市级</option>
+                                    <option value="国家级">国家级</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>活动学分</label>
+                                <input type="number" name="credit" min="0" max="10" step="0.5" placeholder="如：1.0">
+                            </div>
+                        </div>
+
+                        <!-- 时间地点 -->
+                        <div class="form-section-title">
+                            <span class="form-section-icon">📅</span> 时间与地点
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>报名开始时间 <span class="required">*</span></label>
+                                <input type="datetime-local" name="signupStart" required>
+                            </div>
+                            <div class="form-group">
+                                <label>报名截止时间 <span class="required">*</span></label>
+                                <input type="datetime-local" name="signupEnd" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>活动开始时间 <span class="required">*</span></label>
+                                <input type="datetime-local" name="activityStart" required>
+                            </div>
+                            <div class="form-group">
+                                <label>活动结束时间 <span class="required">*</span></label>
+                                <input type="datetime-local" name="activityEnd" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>活动地点 <span class="required">*</span></label>
+                                <input type="text" name="location" required placeholder="请输入活动地点">
+                            </div>
+                            <div class="form-group">
+                                <label>报名人数上限 <span class="required">*</span></label>
+                                <input type="number" name="quota" min="1" required placeholder="请输入最大报名人数">
+                            </div>
+                        </div>
+
+                        <!-- 面向与介绍 -->
+                        <div class="form-section-title">
+                            <span class="form-section-icon">👥</span> 面向群体与介绍
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label>面向群体 <span class="required">*</span></label>
+                                <div class="checkbox-group" id="audience-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="全校学生"> 全校学生
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="本学院学生"> 本学院学生
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="本班级学生"> 本班级学生
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="指定年级"> 指定年级
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="教师"> 教师
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="audience" value="其他"> 其他
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label>活动介绍 <span class="required">*</span></label>
+                                <textarea name="description" required rows="6" placeholder="请详细描述活动内容、目的、注意事项等"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 提交 -->
+                        <div class="publish-actions">
+                            <button type="submit" class="btn-publish">发布活动</button>
+                            <button type="reset" class="btn-reset">重置表单</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- 个人中心页面 -->
+        <div id="page-profile" class="page">
+            <section class="profile-section">
+                <h2 class="section-title">个人中心</h2>
+
+                <!-- 登录状态卡片 -->
+                <div class="profile-card" id="profile-logged-out">
+                    <div class="profile-avatar-large"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                    <div class="profile-login-hint">请先登录以查看个人信息</div>
+                    <button class="btn-login" onclick="showLoginModal()">登录</button>
+                </div>
+
+                <!-- 已登录状态卡片 -->
+                <div class="profile-card hidden" id="profile-logged-in">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                        <div class="profile-header-info">
+                            <div class="profile-name" id="profile-name">张同学</div>
+                            <div class="profile-role" id="profile-role">学生会成员</div>
+                        </div>
+                    </div>
+                    <div class="profile-divider"></div>
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">学号</div>
+                            <div class="profile-info-value" id="profile-studentId">2024010001</div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">学院</div>
+                            <div class="profile-info-value" id="profile-college">人文教育学院</div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">班级</div>
+                            <div class="profile-info-value" id="profile-class">2024级学前教育1班</div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">已获学分</div>
+                            <div class="profile-info-value highlight" id="profile-credit">12.5</div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">学校职务</div>
+                            <div class="profile-info-value" id="profile-position">学生会文艺部副部长</div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-label">联系电话</div>
+                            <div class="profile-info-value" id="profile-phone">138****8888</div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-edit-profile">编辑资料</button>
+                        <button class="btn-logout" onclick="logout()">退出登录</button>
+                    </div>
+                </div>
+
+                <!-- 快捷入口 -->
+                <div class="profile-quick-links">
+                    <h3 class="quick-links-title">快捷入口</h3>
+                    <div class="quick-links-grid">
+                        <div class="quick-link-item" onclick="switchPage('my-signup')">
+                            <div class="quick-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
+                            <div class="quick-link-text">我的报名</div>
+                        </div>
+                        <div class="quick-link-item" onclick="switchPage('publish')">
+                            <div class="quick-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></div>
+                            <div class="quick-link-text">发布活动</div>
+                        </div>
+                        <div class="quick-link-item" onclick="switchPage('home')">
+                            <div class="quick-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div>
+                            <div class="quick-link-text">活动广场</div>
+                        </div>
+                        <div class="quick-link-item">
+                            <div class="quick-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+                            <div class="quick-link-text">学分记录</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>济南幼儿师范高等专科学校 © 2026 校园活动发布与报名系统</p>
+    </footer>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modal">
+        <!-- 弹窗内容由JS动态生成 -->
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
